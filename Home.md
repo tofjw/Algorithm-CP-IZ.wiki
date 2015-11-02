@@ -9,5 +9,42 @@ In this paradigm, solving problems is separated two phases. They are:
 
 [iZ-C](http://www.constraint.org/ja/izc_download.html) is a library
 developed to support this programming method in C, and Algorithm::CP::IZ
-can use its functions through perl.
+is a Perl wrapper for this library.
+
+#Simple Example
+
+Let's start with graph coloring problem along the tradition of constraint programming.
+
+```perl
+use strict;
+use warnings;
+
+use Algorithm::CP::IZ;
+
+my $iz = Algorithm::CP::IZ->new;
+
+my $COLORS = 3;
+
+# create variables for nodes (0..3)
+my @nodes = map { $iz->create_int(1, $COLORS) } (0..3);
+
+# apply constraint "Neq" to adjacent variables.
+my @edges = ([0, 1], [0, 2], [1, 2], [1, 3], [2, 3]);
+for my $e (@edges) {
+    $nodes[$e->[0]]->Neq($nodes[$e->[1]]);
+}
+
+# solve
+if ($iz->search(\@nodes)) {
+    print $nodes[0], "---", $nodes[1], "\n";
+    print "| / |\n";
+    print $nodes[2], "---", $nodes[3], "\n";
+}
+```
+
+Output:
+
+    1---2
+    | / |
+    3---1
 
