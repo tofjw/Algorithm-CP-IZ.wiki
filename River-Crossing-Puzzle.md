@@ -1,7 +1,7 @@
 #Description
-["River Crossing Puzzle"](https://en.wikipedia.org/wiki/River_crossing_puzzle) is one of well known puzzle. It's object is transport all items from one side of river to another side with a boat under some constraints.
-In following puzzle, A man must transport a wolf, a goat, and a cabbage.
-Constraint is:
+["River Crossing Puzzle"](https://en.wikipedia.org/wiki/River_crossing_puzzle) is one of well known puzzle. Its object is transport all items from one side of a river to another side with a boat under some constraints.
+In a following puzzle, A man must transport a wolf, a goat, and a cabbage.
+Constraints are:
 
  * Only one item must be carried by the man.
  * Don't leave the wolf and the goat. (the wolf would eat the goat)
