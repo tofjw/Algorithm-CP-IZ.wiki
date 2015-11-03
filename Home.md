@@ -26,7 +26,7 @@ Problem is to assign colors to nodes such that no adjacent nodes have the same c
 ##Model
 Define variable _x_<sub>i</sub> as color (color number) of node _i_, and variables have constraint like following:
 
- * { _X_<sub>_i_</sub> | 1, 2, 3 }
+ * { _x_<sub>_i_</sub> | 1, 2, 3 }
  * node _i_ is adjacent to node _j_ &rArr;_x_<sub>_i_</sub> &ne; _x_<sub>_j_</sub>
 
 (We need 4 colors for arbitrary graph, but only 3 colors are enough for this problem)
