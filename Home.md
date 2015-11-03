@@ -5,7 +5,7 @@ which represents problems using variables and its relations (constraints).
 In this paradigm, solving problems is separated two phases. They are:
 
  * Modeling - represent problem using variables and constraints
- * Solving - search values for variables satisfing constraints
+ * Solving - search values for variables satisfying constraints
 
 [iZ-C](http://www.constraint.org/ja/izc_download.html) is a library
 developed to support this programming method in C, and Algorithm::CP::IZ
@@ -15,6 +15,16 @@ is a Perl wrapper for this library.
 
 Let's start with graph coloring problem along the tradition of constraint programming.
 
+##Problem
+
+    1---2
+    | / |
+    3---4
+
+Problem is to assign colors to nodes such that no adjacent nodes have the same color.
+
+#Code
+
 ```perl
 use strict;
 use warnings;
@@ -23,18 +33,19 @@ use Algorithm::CP::IZ;
 
 my $iz = Algorithm::CP::IZ->new;
 
+########## Modeling ##########
 my $COLORS = 3;
 
 # create variables for nodes (0..3)
 my @nodes = map { $iz->create_int(1, $COLORS) } (0..3);
 
-# apply constraint "Neq" to adjacent variables.
+# apply constraint "Neq" to adjacent nodes (variables).
 my @edges = ([0, 1], [0, 2], [1, 2], [1, 3], [2, 3]);
 for my $e (@edges) {
     $nodes[$e->[0]]->Neq($nodes[$e->[1]]);
 }
 
-# solve
+########## Solving ##########
 if ($iz->search(\@nodes)) {
     print $nodes[0], "---", $nodes[1], "\n";
     print "| / |\n";
