@@ -1,3 +1,14 @@
+#Description
+["River Crossing Puzzle"](https://en.wikipedia.org/wiki/River_crossing_puzzle) is one of well known puzzle. It's object is transport all items from one side of river to another side with a boat under some constraints.
+In following puzzle, A man must transport a wolf, a goat, and a cabbage.
+Constraint is:
+
+ * Only one item must be carried by the man.
+ * Don't leave the wolf and the goat. (the wolf would eat the goat)
+ * Don't leave the goat and the cabbage. (the goat would eat the cabbage)
+
+#Code
+
 ```perl
 use strict;
 use warnings;
@@ -70,10 +81,9 @@ sub create_model {
     };
 }
 
-
-my $iz = Algorithm::CP::IZ->new;
-
 for (my $n = 1;; $n++) {
+    my $iz = Algorithm::CP::IZ->new;
+
     # try to construct model in $n moves.
     my $model = create_model($iz, $n);
     next unless ($model);
