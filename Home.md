@@ -33,6 +33,8 @@ Define variable _x_<sub>i</sub> as color (color number) of node _i_, and variabl
 
 ##Code
 
+(Node numbers are mapped to 0..3 because index number starts from 0 in Perl)
+
 ```perl
 use strict;
 use warnings;
