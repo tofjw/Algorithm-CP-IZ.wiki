@@ -116,6 +116,7 @@ for (my $n = 1;; $n++) {
 ```
 
 Output:
+
     0: WGCF -
     1: WC - GF
     2: WCF - G
