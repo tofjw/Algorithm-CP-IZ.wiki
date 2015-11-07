@@ -1,11 +1,51 @@
 #Description
 ["River Crossing Puzzle"](https://en.wikipedia.org/wiki/River_crossing_puzzle) is one of well known puzzle. Its object is transport all items from one side of a river to another side with a boat under some constraints.
 In a following puzzle, A farmer must transport a wolf, a goat, and a cabbage.
+
+    Start:
+    W|     |
+    G|River|
+    C|     |
+    F|     |
+    
+    Goal:
+     |     |W
+     |River|G
+     |     |C
+     |     |F
+
+
 Constraints are:
 
- * Only one item must be carried by the farmer.
+ * The farmer can carry only one item.
  * Don't leave the wolf and the goat. (the wolf would eat the goat)
  * Don't leave the goat and the cabbage. (the goat would eat the cabbage)
+
+#Model
+
+Assuming _N_ steps to transport all objects and represent state of puzzle at step _i_ (_i_ = 0, 1, ...).
+
+Variables:
+
+ * _w_<sub>_i_</sub> = { 0 wolf is left side, 1 wolf is right side }
+ * _g_<sub>_i_</sub> = { 0 goat is left side, 1 goat is right side }
+ * _c_<sub>_i_</sub> = { 0 cabbage is left side, 1 cabbage is right side }
+ * _f_<sub>_i_</sub> = { 0 farmer is left side, 1 farmer is right side }
+ * _r_<sub>w,_i_</sub> = { 1 if _w_<sub>_i_-1</sub> &ne; _w_<sub>_i_</sub>, 0 otherwise }
+ * _r_<sub>g,_i_</sub> = { 1 if _g_<sub>_i_-1</sub> &ne; _g_<sub>_i_</sub>, 0 otherwise }
+ * _r_<sub>c,_i_</sub> = { 1 if _c_<sub>_i_-1</sub> &ne; _c_<sub>_i_</sub>, 0 otherwise }
+
+Constraints (about transport):
+
+ * _r_<sub>w,_i_</sub> + _r_<sub>g,_i_</sub> + _r_<sub>c,_i_</sub> &le; 1 (farmer can transport one or zero item)
+ * _w_<sub>_i_-1</sub> &ne; _w_<sub>_i_</sub> &rarr; _f_<sub>_i_-1</sub> = _w_<sub>_i_-1</sub> and _f_<sub>_i_</sub> = _w_<sub>_i_</sub> (wolf must be carried by farmer)
+ * _g_<sub>_i_-1</sub> &ne; _g_<sub>_i_</sub> &rarr; _f_<sub>_i_-1</sub> = _g_<sub>_i_-1</sub> and _f_<sub>_i_</sub> = _g_<sub>_i_</sub> (goat must be carried by farmer)
+ * _c_<sub>_i_-1</sub> &ne; _c_<sub>_i_</sub> &rarr; _f_<sub>_i_-1</sub> = _c_<sub>_i_-1</sub> and _f_<sub>_i_</sub> = _c_<sub>_i_</sub> (cabbage must be carried by farmer)
+
+Constraints (eat-eaten relations must be prevented by farmer):
+
+ * _w_<sub>_i_</sub> = _g_<sub>_i_</sub> &rarr; _w_<sub>_i_</sub> = _f_<sub>_i_</sub> 
+ * _g_<sub>_i_</sub> = _c_<sub>_i_</sub> &rarr; _g_<sub>_i_</sub> = _f_<sub>_i_</sub> 
 
 #Code
 
