@@ -11,6 +11,20 @@ In this paradigm, solving problems is separated two phases. They are:
 developed to support this programming method in C, and Algorithm::CP::IZ
 is a Perl wrapper for this library.
 
+#Installation
+
+This module needs iZ-C library, so download [iZ-C](http://www.constraint.org/ja/izc_download.html) and extract archive fist.
+
+Perl module itself will be installed usual step.
+You can specify path to iz.h and  libiz.so when executing Makefile.PL using -I and -L option.
+
+    $ perl Makefile.PL -I <path-to-iz-h> -L <path-to-libiz-so>
+    $ make
+    $ make test
+    $ make install
+
+Or settting environment varialbe IZ_INC_DIR and IZ_LIB_DIR, You can install module from CPAN directly.
+
 #Simple Example
 
 Let's start with graph coloring problem along the tradition of constraint programming.
