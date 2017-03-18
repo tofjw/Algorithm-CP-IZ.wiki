@@ -1,4 +1,4 @@
-#Introduction
+# Introduction 
 
 Constraint programming is a declarative programming paradigm
 which represents problems using variables and its relations (constraints).
@@ -11,7 +11,7 @@ In this paradigm, solving problems is separated two phases. They are:
 developed to support this programming method in C, and Algorithm::CP::IZ
 is a Perl wrapper for this library.
 
-#Installation
+# Installation
 
 This module needs iZ-C library, so download [iZ-C](http://www.constraint.org/ja/izc_download.html) and extract archive fist.
 
@@ -25,11 +25,11 @@ You can specify path to iz.h and  libiz.so when executing Makefile.PL using -I a
 
 Or settting environment varialbe IZ_INC_DIR and IZ_LIB_DIR, You can install module from CPAN directly.
 
-#Simple Example
+# Simple Example
 
 Let's start with graph coloring problem along the tradition of constraint programming.
 
-##Problem
+## Problem
 
     1---2
     | / |
