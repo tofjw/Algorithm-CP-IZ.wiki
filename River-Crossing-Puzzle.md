@@ -1,4 +1,4 @@
-#Description
+# Description
 ["River Crossing Puzzle"](https://en.wikipedia.org/wiki/River_crossing_puzzle) is one of well known puzzle. Its object is transport all items from one side of a river to another side with a boat under some constraints.
 In a following puzzle, A farmer must transport a wolf, a goat, and a cabbage.
 
@@ -21,7 +21,7 @@ Constraints are:
  * Don't leave the wolf and the goat. (the wolf would eat the goat)
  * Don't leave the goat and the cabbage. (the goat would eat the cabbage)
 
-#Model
+# Model
 
 Assuming _N_ steps to transport all objects and represent state of puzzle at step _i_ (_i_ = 0, 1, ...).
 
@@ -47,7 +47,7 @@ Constraints (eat-eaten relations must be prevented by farmer):
  * _w_<sub>_i_</sub> = _g_<sub>_i_</sub> &rarr; _w_<sub>_i_</sub> = _f_<sub>_i_</sub> 
  * _g_<sub>_i_</sub> = _c_<sub>_i_</sub> &rarr; _g_<sub>_i_</sub> = _f_<sub>_i_</sub> 
 
-#Code
+# Code
 
 ```perl
 use strict;
