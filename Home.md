@@ -37,7 +37,7 @@ Let's start with graph coloring problem along the tradition of constraint progra
 
 Problem is to assign colors to nodes such that no adjacent nodes have the same color.
 
-##Model
+## Model
 Define variable _x_<sub>i</sub> as color (color number) of node _i_, and variables have constraint like following:
 
  * { _x_<sub>_i_</sub> | 1, 2, 3 }
@@ -45,7 +45,7 @@ Define variable _x_<sub>i</sub> as color (color number) of node _i_, and variabl
 
 (We need 4 colors for arbitrary graph, but only 3 colors are enough for this problem)
 
-##Code
+## Code
 
 (Node numbers are mapped to 0..3 because index number starts from 0 in Perl)
 
